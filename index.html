@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- APOC-GATE v1.2 — shared-password gate (Shaun's order, 2026-11-23; persistent-unlock amendment same day; cookie fallback added 2026-12-07). One unlock per device/browser is permanent — it asks again only if storage is cleared or a new device/browser is used. The unlock is kept in localStorage AND in a cookie: where storage is blocked or partitioned (some in-app browsers), the cookie alone carries it, so the gate cannot reload into itself forever. When locked, this script writes the gate and stops the page: no page content, scripts, or data load behind it. -->
+<script>
+(function () {
+  var KEY = 'apoc_gate_until';
+  function ok() { try { if (localStorage.getItem(KEY) !== null) return true; } catch (e) {} try { var cs = document.cookie.split(';'); for (var i = 0; i < cs.length; i++) { if (cs[i].replace(/^\s+/, '') === 'apoc_gate=1') return true; } } catch (e) {} return false; }
+  if (ok()) return;
+  window.__apocTry = function () {
+    var inp = document.getElementById('apocGatePw');
+    if (inp && inp.value === 'APOC') {
+      try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      try { document.cookie = 'apoc_gate=1; max-age=31536000; path=/; SameSite=Lax'; } catch (e) {}
+      location.reload();
+    } else {
+      var err = document.getElementById('apocGateErr');
+      if (err) err.style.display = 'block';
+      if (inp) { inp.value = ''; inp.focus(); }
+    }
+    return false;
+  };
+  document.write(
+    '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    + '<title>APOC Survival — Closed Gate</title>'
+    + '<style>'
+    + 'html,body{margin:0;padding:0;background:#0d0b09 !important}'
+    + '.apoc-gate-wrap{position:fixed;inset:0;background:#0d0b09;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;z-index:2147483647}'
+    + '.apoc-gate-card{background:#171310;border:1px solid #8a6d2f;border-radius:10px;max-width:340px;width:100%;padding:28px 24px 24px;text-align:center;box-shadow:0 12px 44px rgba(0,0,0,.75)}'
+    + '.apoc-gate-card h1{margin:0 0 6px;font-size:24px;letter-spacing:.14em;color:#e8c268;font-weight:700}'
+    + '.apoc-gate-card p{margin:0 0 18px;font-size:14.5px;line-height:1.45;color:#b8a888}'
+    + '.apoc-gate-card input{width:100%;box-sizing:border-box;padding:11px 12px;font-size:16px;border-radius:6px;border:1px solid #5c4a22;background:#0d0b09;color:#f0e2b6;text-align:center;letter-spacing:.08em}'
+    + '.apoc-gate-card button{margin-top:14px;width:100%;padding:11px 12px;font-size:16px;font-family:inherit;letter-spacing:.1em;border-radius:999px;border:1px solid #8a6d2f;background:#241b0d;color:#e8c268;cursor:pointer}'
+    + '#apocGateErr{display:none;margin-top:12px;font-size:13.5px;color:#d97b6c}'
+    + '</style>'
+    + '<div class="apoc-gate-wrap"><form class="apoc-gate-card" onsubmit="return __apocTry()">'
+    + '<h1>APOC SURVIVAL</h1>'
+    + '<p>The gate is closed to strangers.<br>Speak the word to enter.</p>'
+    + '<input id="apocGatePw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Password" autofocus>'
+    + '<div id="apocGateErr">That word does not open this gate.</div>'
+    + '<button type="submit">Enter</button>'
+    + '</form></div>'
+  );
+  setTimeout(function () { var i = document.getElementById('apocGatePw'); if (i) i.focus(); }, 60);
+  if (window.stop) window.stop();
+})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d0b09">
+<meta name="description" content="APOC Survival — the synopsis, in motion. The Bastion of Last Hope, 2511 DR.">
+<title>Synopsis in Motion — APOC Survival</title>
+<style>
+  html,body{margin:0;padding:0;background:#0d0b09;color:#f0e2b6;font-family:Georgia,"Times New Roman",serif}
+  .wrap{max-width:860px;margin:0 auto;padding:22px 16px 40px;box-sizing:border-box}
+  .eyebrow{margin:0 0 4px;font-size:.8rem;letter-spacing:.22em;color:#e8c268;text-transform:uppercase}
+  h1{margin:0 0 6px;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;font-weight:500}
+  .sub{margin:0 0 18px;color:#b8a888;font-size:1rem;line-height:1.5}
+  video{width:100%;display:block;border:1px solid #8a6d2f;border-radius:10px;background:#000;max-height:72vh}
+  .parts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+  .part{font-family:inherit;font-size:.85rem;font-weight:600;min-height:34px;padding:6px 14px;border-radius:999px;border:1px solid #8a6d2f;background:rgba(43,48,59,0);color:#ece5d5;cursor:pointer}
+  .part[aria-current="true"]{background:#241b0d;color:#e8c268;border-color:#e8c268}
+  .nowline{margin:0 0 18px;color:#b8a888;font-size:.95rem}
+  .back{display:inline-block;margin-top:8px;font-size:1rem;color:#e8c268;text-decoration:none;border:1px solid #8a6d2f;border-radius:999px;padding:8px 16px}
+  .back:hover{background:#241b0d}
+  .note{margin:22px 0 0;color:#8a7d5f;font-size:.85rem;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="eyebrow">APOC Survival</p>
+  <h1>Synopsis in Motion</h1>
+  <p class="sub">The Bastion of Last Hope &middot; 2511 DR &mdash; the whole synopsis, in five parts.</p>
+  <video id="player" controls playsinline preload="metadata" poster="frame-1.jpg"></video>
+  <div class="parts" id="parts" role="group" aria-label="Synopsis parts"></div>
+  <p class="nowline" id="nowline">Part 1 of 5 &middot; 0:00 &ndash; 1:19</p>
+  <a class="back" href="https://11durrum11.github.io/APOC-Campaign-Tracker/">&#8592; Back to the Tracker</a>
+  <p class="note">Five parts, 1 minute 19 seconds each &mdash; the full 6:34 in order. Each part plays through into the next.</p>
+</div>
+<script>
+(function () {
+  var PARTS = [
+    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-1.mp4", poster: "frame-1.jpg", label: "Part 1", range: "0:00 \u2013 1:19" },
+    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-2.mp4", poster: "frame-2.jpg", label: "Part 2", range: "1:19 \u2013 2:38" },
+    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-3.mp4", poster: "frame-3.jpg", label: "Part 3", range: "2:38 \u2013 3:57" },
+    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-4.mp4", poster: "frame-4.jpg", label: "Part 4", range: "3:57 \u2013 5:16" },
+    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-5.mp4", poster: "frame-5.jpg", label: "Part 5", range: "5:16 \u2013 6:34" }
+  ];
+  var player = document.getElementById("player");
+  var partsEl = document.getElementById("parts");
+  var nowline = document.getElementById("nowline");
+  var current = 0;
+  function show(i, autoplay) {
+    current = i;
+    var p = PARTS[i];
+    player.src = p.src;
+    player.poster = p.poster;
+    nowline.textContent = p.label + " of 5 \u00b7 " + p.range;
+    var btns = partsEl.querySelectorAll(".part");
+    for (var j = 0; j < btns.length; j++) {
+      if (j === i) btns[j].setAttribute("aria-current", "true");
+      else btns[j].removeAttribute("aria-current");
+    }
+    if (autoplay) { var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+  PARTS.forEach(function (p, i) {
+    var b = document.createElement("button");
+    b.className = "part";
+    b.type = "button";
+    b.textContent = p.label + " \u00b7 " + p.range.split(" \u2013 ")[0];
+    b.addEventListener("click", function () { show(i, true); });
+    partsEl.appendChild(b);
+  });
+  player.addEventListener("ended", function () {
+    if (current < PARTS.length - 1) show(current + 1, true);
+  });
+  show(0, false);
+})();
+</script>
+</body>
+</html>
