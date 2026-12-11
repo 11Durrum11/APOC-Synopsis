@@ -58,10 +58,7 @@
   h1{margin:0 0 6px;font-size:clamp(1.9rem,6vw,2.8rem);line-height:1.05;font-weight:500}
   .sub{margin:0 0 18px;color:#b8a888;font-size:1rem;line-height:1.5}
   video{width:100%;display:block;border:1px solid #8a6d2f;border-radius:10px;background:#000;max-height:72vh}
-  .parts{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
-  .part{font-family:inherit;font-size:.85rem;font-weight:600;min-height:34px;padding:6px 14px;border-radius:999px;border:1px solid #8a6d2f;background:rgba(43,48,59,0);color:#ece5d5;cursor:pointer}
-  .part[aria-current="true"]{background:#241b0d;color:#e8c268;border-color:#e8c268}
-  .nowline{margin:0 0 18px;color:#b8a888;font-size:.95rem}
+  .nowline{margin:16px 0 18px;color:#b8a888;font-size:.95rem}
   .back{display:inline-block;margin-top:8px;font-size:1rem;color:#e8c268;text-decoration:none;border:1px solid #8a6d2f;border-radius:999px;padding:8px 16px}
   .back:hover{background:#241b0d}
   .note{margin:22px 0 0;color:#8a7d5f;font-size:.85rem;line-height:1.5}
@@ -71,52 +68,11 @@
 <div class="wrap">
   <p class="eyebrow">APOC Survival</p>
   <h1>Synopsis in Motion</h1>
-  <p class="sub">The Bastion of Last Hope &middot; 2511 DR &mdash; the whole synopsis, in five parts.</p>
-  <video id="player" controls playsinline preload="metadata" poster="frame-1.jpg"></video>
-  <div class="parts" id="parts" role="group" aria-label="Synopsis parts"></div>
-  <p class="nowline" id="nowline">Part 1 of 5 &middot; 0:00 &ndash; 1:19</p>
+  <p class="sub">The Bastion of Last Hope &middot; 2511 DR &mdash; the whole synopsis, one video.</p>
+  <video id="player" controls playsinline preload="metadata" poster="frame-1.jpg" src="https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-single.mp4"></video>
+  <p class="nowline">The full synopsis &middot; 6:34</p>
   <a class="back" href="https://11durrum11.github.io/APOC-Campaign-Tracker/">&#8592; Back to the Tracker</a>
-  <p class="note">Five parts, 1 minute 19 seconds each &mdash; the full 6:34 in order. Each part plays through into the next.</p>
+  <p class="note">One video, 6 minutes 34 seconds &mdash; the full synopsis, start to finish.</p>
 </div>
-<script>
-(function () {
-  var PARTS = [
-    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-1.mp4", poster: "frame-1.jpg", label: "Part 1", range: "0:00 \u2013 1:19" },
-    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-2.mp4", poster: "frame-2.jpg", label: "Part 2", range: "1:19 \u2013 2:38" },
-    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-3.mp4", poster: "frame-3.jpg", label: "Part 3", range: "2:38 \u2013 3:57" },
-    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-4.mp4", poster: "frame-4.jpg", label: "Part 4", range: "3:57 \u2013 5:16" },
-    { src: "https://gjvebpbxggmumtslidej.supabase.co/storage/v1/object/public/cody-artwork/synopsis/synopsis-part-5.mp4", poster: "frame-5.jpg", label: "Part 5", range: "5:16 \u2013 6:34" }
-  ];
-  var player = document.getElementById("player");
-  var partsEl = document.getElementById("parts");
-  var nowline = document.getElementById("nowline");
-  var current = 0;
-  function show(i, autoplay) {
-    current = i;
-    var p = PARTS[i];
-    player.src = p.src;
-    player.poster = p.poster;
-    nowline.textContent = p.label + " of 5 \u00b7 " + p.range;
-    var btns = partsEl.querySelectorAll(".part");
-    for (var j = 0; j < btns.length; j++) {
-      if (j === i) btns[j].setAttribute("aria-current", "true");
-      else btns[j].removeAttribute("aria-current");
-    }
-    if (autoplay) { var pr = player.play(); if (pr && pr.catch) pr.catch(function () {}); }
-  }
-  PARTS.forEach(function (p, i) {
-    var b = document.createElement("button");
-    b.className = "part";
-    b.type = "button";
-    b.textContent = p.label + " \u00b7 " + p.range.split(" \u2013 ")[0];
-    b.addEventListener("click", function () { show(i, true); });
-    partsEl.appendChild(b);
-  });
-  player.addEventListener("ended", function () {
-    if (current < PARTS.length - 1) show(current + 1, true);
-  });
-  show(0, false);
-})();
-</script>
 </body>
 </html>
